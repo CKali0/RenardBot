@@ -1,0 +1,8 @@
+e | ''Génitif singulier indéfini de'' , ''Datif singulier indéfini de'' , ''Ablatif singulier indéfini de''
+a | ''Nominatif pluriel indéfini de'' , ''Accusatif pluriel indéfini de''
+ave | ''Génitif pluriel indéfini de'' , ''Datif pluriel indéfini de''
+ash | ''Ablatif pluriel indéfini de''
+ën | ''Accusatif singulier défini de''
+ës | ''Génitif singulier défini de'' , ''Datif singulier défini de'' , ''Ablatif singulier défini de''
+at | ''Nominatif pluriel défini de'' , ''Accusatif pluriel défini de''
+avet | ''Génitif pluriel défini de'' , ''Datif pluriel défini de'' , ''Ablatif pluriel défini de''

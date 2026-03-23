@@ -8,7 +8,7 @@ site = pwb.Site()
 
 
 laterpages = pwb.Category(site, title='Catégorie:Verbes godan en japonais')
-testpage = pwb.Page(site, '起こす')
+testpage = pwb.Page(site, '示す')
 filename = 'japflexion_data_su.txt'
 kks = kks.kakasi()
 

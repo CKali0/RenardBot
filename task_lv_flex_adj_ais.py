@@ -79,7 +79,7 @@ def increment_counter(filename="lvadjflexcounter.txt"):
                     new_total = increment_counter()
 #print(new_total)
 
-page = pwb.Page(site, "visfanātiskākais")
+page = pwb.Page(site, "visievērojamākais")
 ns = page.title()
 for line in page.text.splitlines():
     if line.startswith("{{lv-décl-adj-ais"):

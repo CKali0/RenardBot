@@ -8,7 +8,7 @@ site = pwb.Site()
 
 
 laterpages = pwb.Category(site, title='Catégorie:Verbes godan en japonais')
-testpage = pwb.Page(site, '始める')
+testpage = pwb.Page(site, '禁じる')
 filename = 'japflexion_data_ichi_ru.txt'
 kks = kks.kakasi()
 
@@ -76,7 +76,10 @@ for i, line in enumerate(testpage.text.splitlines()):
         if line.startswith('{{ja-trans'):
             toggle_first_tab = False
             template = parser.Template(line)
-            fullhiragana = str(template.get_arg('hira'))
+            if(template.has_arg("hira")):
+                fullhiragana = str(template.get_arg('hira'))
+            else:
+                fullhiragana = str(template.get_arg("2"))
             fullhiragana = fullhiragana.split("=", 1)[1]
             roothiragana = fullhiragana.split("る", 1)[0]
             rootkanji = testpage.title().split("る", 1)[0]

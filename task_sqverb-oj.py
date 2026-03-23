@@ -8,11 +8,11 @@ site = pwb.Site()
 filename = "sqverbflex_data_oj.txt"
 
 template = pwb.Page(site, 'Modèle:sq-conj-oj')
-ref_gen = pg.ReferringPageGenerator(template, onlyTemplateInclusion=True)
+#ref_gen = pg.ReferringPageGenerator(template, onlyTemplateInclusion=True)
 
 # Optional: Wrap the generator to pre-load page content, which is useful if you plan to analyze the text.
 # This makes subsequent operations faster.
-gen = pg.PreloadingGenerator(ref_gen)
+# gen = pg.PreloadingGenerator(ref_gen)
 
 def load_conjugations(filename):
     conjugations = {}
@@ -35,7 +35,7 @@ def makepage(ns, root, flex, definitions):
         f"'''{flex}''' {{{{pron||sq}}}}"
     ]
     for definition in definitions:
-        lines.append("# " + definition + " [[" + ns + "]].")
+        lines.append("# " + definition + " {{lien|" + ns + "|sq}}.")
         lines.append("#* {{exemple|lang=sq}}")
 
     return lines
@@ -61,8 +61,8 @@ def increment_counter(filename="sqverbflexcounter.txt"):
 
     return count
 
-page = pwb.Page(site, "fanātisks")
-ns = page.title()
+page = pwb.Page(site, "Conjugaison:albanais/amvisëroj")
+ns = page.title().split("/")[1]
 for line in page.text.splitlines():
     if line.startswith("{{sq-conj-oj"):
         template = parser.Template(line)
