@@ -1,0 +1,8 @@
+e | ''Nominatif pluriel de'' , ''Vocatif pluriel de'' , ''Accusatif pluriel de''
+o | ''Vocatif singulier de''
+ę | ''Accusatif singulier de''
+i | ''Génitif de'' , ''Locatif singulier de'' , ''Datif singulier de''
+ach | ''Locatif pluriel de''
+om | ''Datif pluriel de''
+ą | ''Instrumental singulier de''
+ami | ''Instrumental pluriel de''

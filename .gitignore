@@ -1,3 +1,18 @@
+# credentials & pywikibot runtime files (never commit these)
 user-*.py
-__pycache__
+*.lwp
+apicache/
+throttle.ctrl
+
+# python / IDE
+__pycache__/
+.venv/
+
+# not contribution scripts
 scraping/
+scratch/
+archive/
+state/
+reorganize.py
+fr_*.py
+fr_*.txt
