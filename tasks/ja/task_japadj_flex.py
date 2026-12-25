@@ -11,6 +11,7 @@ site = pwb.Site()
 
 laterpages = pwb.Category(site, title='Catégorie:Adjectifs variables en japonais')
 testpage = pwb.Page(site, '荒い')
+target_tab = 1  # which {{ja-trans}} on the page to use: 1 = first, 2 = second...
 filename = 'data/ja/jpadjflexion_data.txt'
 kks = kks.kakasi()
 
@@ -71,28 +72,39 @@ def increment_counter(filename="state/counters/jpflexcounter.txt"):
     return count
 
 def mainprocess(page_text):
-    toggle_first_tab = True
+    tab = 0
     new_total = 0
-    for i, line in enumerate(page_text):
-        if toggle_first_tab:
-            if line.startswith('{{ja-trans'):
-                toggle_first_tab = False
-                template = parser.Template(line)
-                fullhiragana = str(template.get_arg('hira'))
-                fullhiragana = fullhiragana.split("=", 1)[1]
-                roothiragana = fullhiragana.rsplit("い", 1)[0]
-                rootkanji = testpage.title().rsplit("い", 1)[0]
 
-                conjugations = load_conjugations(filename)
-                #log_processed("\n" + testpage.title())
+    for line in page_text:
+        if not line.startswith('{{ja-trans'):
+            continue
+        tab += 1
+        if tab != target_tab:
+            continue
 
-                for suffix, definitions in conjugations.items():
-                    suffixed_page = pwb.Page(site, rootkanji + suffix)
-                    if not suffixed_page.exists():
-                        lines = makepage(suffix, definitions, testpage.title(), rootkanji, roothiragana)
-                        suffixed_page.text = "\n".join(lines)
-                        suffixed_page.save("Création d'une flexion en japonais")
-                        new_total = increment_counter()
+        template = parser.Template(line)
+        hira_arg = template.get_arg('hira') or template.get_arg('2')
+        fullhiragana = hira_arg.value.strip()
+        if not (fullhiragana.endswith("い") and testpage.title().endswith("い")):
+            print(f"{testpage.title()} ({fullhiragana}) ne finit pas par い : mauvais script pour ce verbe.")
+            break
+        roothiragana = fullhiragana.rsplit("い", 1)[0]
+        rootkanji = testpage.title().rsplit("い", 1)[0]
+
+        conjugations = load_conjugations(filename)
+        #log_processed("\n" + testpage.title())
+
+        for suffix, definitions in conjugations.items():
+            suffixed_page = pwb.Page(site, rootkanji + suffix)
+            if not suffixed_page.exists():
+                lines = makepage(suffix, definitions, testpage.title(), rootkanji, roothiragana)
+                suffixed_page.text = "\n".join(lines)
+                suffixed_page.save("Création d'une flexion en japonais")
+                new_total = increment_counter()
+        break
+
+    if tab < target_tab:
+        print(f"Seulement {tab} modèle(s) ja-trans sur la page, pas de numéro {target_tab}.")
     print(new_total)
 
 mainprocess(testpage.text.splitlines())
